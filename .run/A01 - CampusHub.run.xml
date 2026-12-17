@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="A01 · CampusHub" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.campushub.CampusHubApplication" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/assignment-01-creational" />
+    <module name="campushub-a01" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

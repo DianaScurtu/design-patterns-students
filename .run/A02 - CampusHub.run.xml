@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="A02 · CampusHub" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.campushub.CampusHubApplication" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/assignment-02-structural" />
+    <module name="campushub-a02" />
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

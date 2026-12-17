@@ -1,0 +1,134 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "A01: run app",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "spring-boot:run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-01-creational"
+      }
+    },
+    {
+      "label": "A01: default tests",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-01-creational"
+      }
+    },
+    {
+      "label": "A01: acceptance tests (-Passignment)",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "test",
+        "-Passignment"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-01-creational"
+      }
+    },
+    {
+      "label": "A02: run app",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "spring-boot:run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-02-structural"
+      }
+    },
+    {
+      "label": "A02: default tests",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-02-structural"
+      }
+    },
+    {
+      "label": "A02: acceptance tests (-Passignment)",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "test",
+        "-Passignment"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-02-structural"
+      }
+    },
+    {
+      "label": "A03: run app",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "spring-boot:run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-03-behavioral"
+      }
+    },
+    {
+      "label": "A03: default tests",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-03-behavioral"
+      }
+    },
+    {
+      "label": "A03: acceptance tests (-Passignment)",
+      "type": "shell",
+      "command": "./mvnw",
+      "windows": {
+        "command": ".\\mvnw.cmd"
+      },
+      "args": [
+        "test",
+        "-Passignment"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/assignment-03-behavioral"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Run CampusHub A01 (creational)",
+      "mainClass": "com.campushub.CampusHubApplication",
+      "projectName": "campushub-a01",
+      "cwd": "${workspaceFolder}/assignment-01-creational"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Run CampusHub A02 (structural)",
+      "mainClass": "com.campushub.CampusHubApplication",
+      "projectName": "campushub-a02",
+      "cwd": "${workspaceFolder}/assignment-02-structural"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Run CampusHub A03 (behavioral)",
+      "mainClass": "com.campushub.CampusHubApplication",
+      "projectName": "campushub-a03",
+      "cwd": "${workspaceFolder}/assignment-03-behavioral"
+    }
+  ]
+}

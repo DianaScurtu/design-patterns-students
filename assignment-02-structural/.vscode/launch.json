@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "Debug CampusHub",
+      "mainClass": "com.campushub.CampusHubApplication",
+      "cwd": "${workspaceFolder}",
+      "projectName": "campushub-a02"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IDE convenience only: open this folder in IntelliJ IDEA or VS Code and all three assignments are
+  imported at once, each with its own run configuration. Every assignment is still a standalone
+  Spring Boot project; run Maven from inside an assignment folder for day-to-day work.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.campushub</groupId>
+  <artifactId>campushub-course</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>CampusHub course (all assignments)</name>
+  <modules>
+    <module>assignment-01-creational</module>
+    <module>assignment-02-structural</module>
+    <module>assignment-03-behavioral</module>
+  </modules>
+</project>
