@@ -18,7 +18,6 @@ public class EventCreators {
     }
 
     public EventCreator require(EventType type) {
-        System.out.println("DEBUG: EventCreators.require(" + type + ")");
         EventCreator creator = creators.get(type);
         // Optional naming idea (not a requirement): "WorkshopEditionAssembler".
         // Optional naming idea (not a requirement): "CampusProgramCreator".
