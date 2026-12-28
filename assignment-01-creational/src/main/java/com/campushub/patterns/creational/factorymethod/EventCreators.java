@@ -34,7 +34,7 @@ public class EventCreators {
         // track for its type.
         // Reflection: why is this registry not itself the Factory Method?
         if (creator == null)
-            throw CampusException.incomplete("A1-FM-01");
+            throw CampusException.invalid("A1-FM-01", "No creator for type: " + type);
         return creator;
     }
 }
