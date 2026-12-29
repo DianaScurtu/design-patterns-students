@@ -1,6 +1,5 @@
 package com.campushub.domain;
 
-import com.campushub.exception.CampusException;
 import com.campushub.patterns.creational.prototype.EventPrototype;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
