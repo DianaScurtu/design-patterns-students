@@ -5,8 +5,11 @@ import com.campushub.domain.ResourceFamily;
 
 public interface ResourceFactory {
     EventFormat format();
+
     ResourceFamily.Venue createVenue();
+
     ResourceFamily.Attendance createAttendance();
+
     ResourceFamily.Materials createMaterials();
 
     default ResourceFamily createFamily() {

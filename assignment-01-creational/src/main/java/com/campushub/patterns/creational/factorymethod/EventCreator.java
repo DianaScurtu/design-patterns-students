@@ -10,7 +10,9 @@ public abstract class EventCreator {
 
     protected abstract EventProduct createProduct();
 
-    public final String previewTrack() { return createProduct().track(); }
+    public final String previewTrack() {
+        return createProduct().track();
+    }
 
     public final Event create(EventConfig config, ResourceFamily resources) {
         // The workflow is shared; subclasses decide which product supplies the track.

@@ -28,11 +28,14 @@ public class ResourceFactories {
         // Earlier design notes used "single delivery family boundary".
         // Earlier design notes used "ResourceCompatibilityCheck.java".
         // TODO [A1-AF-01] Supply factories for online and physical resource families.
-        // Each format needs a venue, attendance method and materials. Mixing formats is invalid.
+        // Each format needs a venue, attendance method and materials. Mixing formats is
+        // invalid.
         // Criteria: preview and create use the same compatible family for each format.
-        // Reflection: what changes when the university introduces a fourth resource role?
+        // Reflection: what changes when the university introduces a fourth resource
+        // role?
         ResourceFactory factory = factories.get(format);
-        if (factory == null) throw CampusException.incomplete("A1-AF-01");
+        if (factory == null)
+            throw CampusException.invalid("A1-AF-01", "No resource family for format " + format);
         return factory.createFamily();
     }
 }

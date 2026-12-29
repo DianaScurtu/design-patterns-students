@@ -1,6 +1,5 @@
 package com.campushub.domain;
 
-import com.campushub.exception.CampusException;
 import com.campushub.patterns.creational.prototype.EventPrototype;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -21,17 +20,21 @@ import java.util.List;
 @Entity
 @Table(name = "campus_events")
 public class Event implements EventPrototype {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(nullable = false, length = 120)
     private String title;
     @Column(nullable = false, length = 100)
     private String organizer;
-    @Enumerated(EnumType.STRING) @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private EventType type;
-    @Enumerated(EnumType.STRING) @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private EventFormat format;
-    @Enumerated(EnumType.STRING) @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private EventStatus status = EventStatus.SCHEDULED;
     @Column(nullable = false)
     private LocalDateTime startsAt;
@@ -56,7 +59,8 @@ public class Event implements EventPrototype {
     @Column(name = "tag", length = 32)
     private List<String> tags = new ArrayList<>();
 
-    protected Event() {}
+    protected Event() {
+    }
 
     public Event(EventConfig config, String track, ResourceFamily resources) {
         if (config.format() != resources.format()) {
@@ -78,21 +82,61 @@ public class Event implements EventPrototype {
         tags.addAll(config.tags());
     }
 
-    public Long getId() { return id; }
-    public String getTitle() { return title; }
-    public String getOrganizer() { return organizer; }
-    public EventType getType() { return type; }
-    public EventFormat getFormat() { return format; }
-    public EventStatus getStatus() { return status; }
-    public LocalDateTime getStartsAt() { return startsAt; }
-    public int getCapacity() { return capacity; }
-    public BigDecimal getBasePrice() { return basePrice; }
-    public String getLocation() { return location; }
-    public String getDescription() { return description; }
-    public String getTrack() { return track; }
-    public List<String> getTags() { return List.copyOf(tags); }
+    public Long getId() {
+        return id;
+    }
 
-    public void addTag(String tag) { tags.add(tag); }
+    public String getTitle() {
+        return title;
+    }
+
+    public String getOrganizer() {
+        return organizer;
+    }
+
+    public EventType getType() {
+        return type;
+    }
+
+    public EventFormat getFormat() {
+        return format;
+    }
+
+    public EventStatus getStatus() {
+        return status;
+    }
+
+    public LocalDateTime getStartsAt() {
+        return startsAt;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public BigDecimal getBasePrice() {
+        return basePrice;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getTrack() {
+        return track;
+    }
+
+    public List<String> getTags() {
+        return List.copyOf(tags);
+    }
+
+    public void addTag(String tag) {
+        tags.add(tag);
+    }
 
     public ResourceFamily resources() {
         return new ResourceFamily(new ResourceFamily.Venue(format, venueResource),
@@ -107,9 +151,14 @@ public class Event implements EventPrototype {
         // Earlier design notes used "preservedEditionTags".
         // Earlier design notes used "clonedEditionTagsStayIndependent".
         // Earlier design notes used "an independent edition snapshot".
-        // TODO [A1-PR-01] Duplicate this edition as a new scheduled event with independent mutable data.
-        // Keep all configuration except the requested title; identity belongs to the new database row.
-        // Criteria: editing the copy's tags leaves the original unchanged. Contrast with a shallow clone.
-        throw CampusException.incomplete("A1-PR-01");
+        // TODO [A1-PR-01] Duplicate this edition as a new scheduled event with
+        // independent mutable data.
+        // Keep all configuration except the requested title; identity belongs to the
+        // new database row.
+        // Criteria: editing the copy's tags leaves the original unchanged. Contrast
+        // with a shallow clone.
+        EventConfig config = new EventConfig(type, format, newTitle, organizer, startsAt, capacity, basePrice,
+                location, description, List.copyOf(tags));
+        return new Event(config, track, resources());
     }
 }
