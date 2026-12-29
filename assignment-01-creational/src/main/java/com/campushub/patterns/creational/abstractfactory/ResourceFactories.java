@@ -35,7 +35,7 @@ public class ResourceFactories {
         // role?
         ResourceFactory factory = factories.get(format);
         if (factory == null)
-            throw CampusException.incomplete("A1-AF-01");
+            throw CampusException.invalid("A1-AF-01", "No resource family for format " + format);
         return factory.createFamily();
     }
 }
